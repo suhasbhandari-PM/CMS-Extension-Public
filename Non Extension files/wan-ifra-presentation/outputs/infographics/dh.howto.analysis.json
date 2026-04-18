@@ -1,0 +1,48 @@
+{
+  "articleType": "howto",
+  "summary": "A simple verification workflow reduces false shares and improves reporting accuracy.",
+  "keyPoints": [
+    {
+      "title": "Identify the original source post",
+      "detail": "Identify the original source post."
+    },
+    {
+      "title": "Run reverse image or keyframe search",
+      "detail": "Run reverse image or keyframe search."
+    },
+    {
+      "title": "Check date, location, and context",
+      "detail": "Check date, location, and context."
+    },
+    {
+      "title": "Compare with trusted official sources",
+      "detail": "Compare with trusted official sources."
+    },
+    {
+      "title": "Look for prior fact checks",
+      "detail": "Look for prior fact checks."
+    },
+    {
+      "title": "Publish with evidence links",
+      "detail": "Publish with evidence links."
+    }
+  ],
+  "sectionTitles": [
+    "Side 1",
+    "Side 2"
+  ],
+  "statistics": [
+    {
+      "label": "Core steps",
+      "value": "6"
+    },
+    {
+      "label": "Source checks minimum",
+      "value": "2"
+    },
+    {
+      "label": "Verification time",
+      "value": "5-20 minutes"
+    }
+  ]
+}

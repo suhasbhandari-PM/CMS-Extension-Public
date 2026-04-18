@@ -1,0 +1,48 @@
+{
+  "articleType": "timeline",
+  "summary": "India's EV shift moved from pilot incentives to scale-focused manufacturing and charging policies.",
+  "keyPoints": [
+    {
+      "title": "Initial pilot incentives launched",
+      "detail": "Initial pilot incentives launched."
+    },
+    {
+      "title": "State",
+      "detail": "State-level EV policies accelerated."
+    },
+    {
+      "title": "Charging guidelines standardized",
+      "detail": "Charging guidelines standardized."
+    },
+    {
+      "title": "Manufacturing incentives expanded",
+      "detail": "Manufacturing incentives expanded."
+    },
+    {
+      "title": "Fleet electrification targets increased",
+      "detail": "Fleet electrification targets increased."
+    },
+    {
+      "title": "Battery ecosystem investments deepened",
+      "detail": "Battery ecosystem investments deepened."
+    }
+  ],
+  "sectionTitles": [
+    "Side 1",
+    "Side 2"
+  ],
+  "statistics": [
+    {
+      "label": "Policy phases",
+      "value": "3"
+    },
+    {
+      "label": "State EV policies",
+      "value": "22"
+    },
+    {
+      "label": "Public charger growth",
+      "value": "14x"
+    }
+  ]
+}

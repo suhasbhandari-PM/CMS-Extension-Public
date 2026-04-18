@@ -1,0 +1,51 @@
+{
+  "summary": "Iran's threat to strike US bases has refocused attention on Washington's military footprint across the Middle East.",
+  "keyPoints": [
+    {
+      "title": "Threat amid unrest",
+      "detail": "Iran warned of strikes if attacked after US statements."
+    },
+    {
+      "title": "Bahrain naval hub",
+      "detail": "The US Fifth Fleet headquarters operates from Bahrain."
+    },
+    {
+      "title": "Qatar air base",
+      "detail": "Al Udeid hosts the forward CENTCOM headquarters."
+    },
+    {
+      "title": "Large troop presence",
+      "detail": "The base houses around 10,000 troops."
+    },
+    {
+      "title": "Region-wide footprint",
+      "detail": "US installations span multiple countries in the Middle East."
+    }
+  ],
+  "articleType": "general",
+  "sectionTitles": [
+    "Triggering Tensions",
+    "Key US Bases",
+    "Strategic Reach",
+    "Regional Risks"
+  ],
+  "statistics": [
+    {
+      "label": "Base size",
+      "value": "24-hectare (59-acre)",
+      "type": "metric"
+    },
+    {
+      "label": "Troops at Al Udeid",
+      "value": "around 10,000",
+      "type": "metric"
+    }
+  ],
+  "article": {
+    "slug": "world/iran-threatens-to-strike-us-bases-a-look-at-washingtons-military-presence-in-the-middle-east-3861992",
+    "url": "https://www.deccanherald.com/world/iran-threatens-to-strike-us-bases-a-look-at-washingtons-military-presence-in-the-middle-east-3861992",
+    "headline": "Iran threatens to strike US bases: A look at Washington's military presence in the Middle East",
+    "heroImageS3Key": "deccanherald/2026-01-14/iy6vyuf4/BeFunky-collage-31.jpg",
+    "heroImageUrl": "https://media.assettype.com/deccanherald/2026-01-14/iy6vyuf4/BeFunky-collage-31.jpg"
+  }
+}

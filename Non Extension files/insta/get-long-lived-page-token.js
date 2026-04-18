@@ -1,0 +1,11 @@
+console.log("Legacy helper: Facebook Login/Page-token exchange is no longer the recommended flow.");
+console.log("This repo now uses Instagram Login dashboard tokens for direct posting.");
+console.log("");
+console.log("Use:");
+console.log("1. Meta App Dashboard");
+console.log("2. Instagram API > API setup with Instagram login");
+console.log("3. Add the Instagram account");
+console.log("4. Generate token");
+console.log("");
+console.log("The generated dashboard token is already long-lived (about 60 days) and");
+console.log("can be used directly with graph.instagram.com plus your Instagram user ID.");

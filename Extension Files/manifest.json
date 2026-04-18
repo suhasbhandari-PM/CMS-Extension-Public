@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "CMS Tools",
+  "version": "5.1",
+  "description": "Adds helper buttons to the Quintype CMS for copying content, pasting from clipboard, and generating SEO via API.",
+
+  "permissions": [
+    "storage",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "*://docs.google.com/*",
+    "https://*.supabase.co/*",
+    "*://*.deccanherald.com/*",
+    "*://*.prajavani.net/*",
+    "*://*.prajavani.com/*",
+    "*://*.quintype.com/*",
+    "*://*.quintype.io/*",
+    "*://*.instagram.com/*",
+    "*://*.cdninstagram.com/*",
+    "*://*.youtube.com/*",
+    "*://youtu.be/*",
+    "*://*.ytimg.com/*",
+    "https://cms-extension.pages.dev/*"
+  ],
+
+  "externally_connectable": {
+    "matches": [
+      "https://cms-extension.pages.dev/*"
+    ]
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.quintype.com/*"
+      ],
+      "js": ["shared-utils.js", "content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_title": "Quintype Tools",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  
+  "options_page": "settings.html"
+}

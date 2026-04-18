@@ -1,0 +1,13 @@
+{
+  "type": "howto",
+  "publication": "dh",
+  "headline": "How to verify a viral claim before sharing",
+  "caption": "How to verify a viral claim before sharing\nA simple verification workflow reduces false shares and improves reporting accuracy.\nKey points:\n- Identify the original source post.\n- Run reverse image or keyframe search.\n- Check date, location, and context.\n- Compare with trusted official sources.\n#News #Infographic #DigitalNewsroom",
+  "imageUrls": [
+    "https://example.com/dh/howto/slide-1.jpg",
+    "https://example.com/dh/howto/slide-2.jpg",
+    "https://example.com/dh/howto/slide-3.jpg",
+    "https://example.com/dh/howto/slide-4.jpg",
+    "https://example.com/dh/howto/slide-5.jpg"
+  ]
+}

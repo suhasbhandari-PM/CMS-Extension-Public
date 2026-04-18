@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto Slab", serif;
+  background: #ffffff;
+  color: #1c1c1c;
+}
+
+.wrap {
+  width: 280px;
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-family: "Playfair Display", serif;
+}
+
+.status {
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: #4c4c4c;
+}
+
+.status.ok {
+  color: #006a7e;
+}
+
+.status.error {
+  color: #b00020;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4c4c4c;
+  margin-bottom: 10px;
+}
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  color: #4c4c4c;
+}
+
+.field input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cdd3d8;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.pub-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pub-toggle label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid #cdd3d8;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  background: #f5f7f9;
+}
+
+.pub-toggle input {
+  margin: 0;
+}
+
+.pub-toggle input:checked + span {
+  font-weight: 700;
+  color: #006a7e;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.actions button {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#authLogin {
+  background: #0091ac;
+  color: #ffffff;
+}
+
+#authLogout {
+  background: #f0f0f0;
+  color: #1c1c1c;
+}
+
+#openEditor {
+  background: #006a7e;
+  color: #ffffff;
+}
+
+#openOptions {
+  background: #e9eef2;
+  color: #1c1c1c;
+}

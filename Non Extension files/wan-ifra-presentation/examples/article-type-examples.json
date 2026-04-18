@@ -1,0 +1,135 @@
+[
+  {
+    "type": "explainer",
+    "publication": "dh",
+    "articleFile": "examples/articles/explainer-bengaluru-water-stress.md",
+    "headline": "Why Bengaluru's water stress is becoming a year-round issue",
+    "subheadline": "A quick explainer on demand, supply, and policy gaps.",
+    "fullText": "Bengaluru continues to face recurring water stress due to rising demand, delayed infrastructure upgrades, and uneven groundwater recharge. Current city planning estimates indicate roughly 13 million residents depend on the urban supply network. Non-revenue water is estimated at around 35%, reducing effective delivered volume. Peak summer tanker demand reaches nearly 2x the winter baseline in high-stress wards. Experts recommend demand management, leak reduction, and ward-level recharge interventions.",
+    "summary": "Bengaluru's water stress is driven by demand growth, leakages, and delayed supply upgrades.",
+    "points": [
+      "Demand has increased faster than supply planning.",
+      "Distribution losses reduce usable water.",
+      "Groundwater recharge is uneven across wards.",
+      "Summer shortages now start earlier each year.",
+      "Pipeline upgrades lag city expansion.",
+      "Local reuse programs remain limited."
+    ],
+    "statistics": [
+      { "label": "Population served", "value": "13 million" },
+      { "label": "Non-revenue water", "value": "35%" },
+      { "label": "Summer tanker demand", "value": "2.0x winter" }
+    ]
+  },
+  {
+    "type": "comparison",
+    "publication": "dh",
+    "articleFile": "examples/articles/comparison-metro-vs-bus-priority.md",
+    "headline": "Metro vs bus priority: what improves commute time faster?",
+    "subheadline": "A side-by-side comparison for urban mobility planning.",
+    "fullText": "Cities often debate whether to prioritize metro expansion or bus corridor upgrades. Metro delivers high capacity on fixed routes but needs long lead times, typically 5-8 years for major phases. Bus priority lanes can be deployed faster, often in 12-24 months, and improve network reach. Typical capex per km for metro corridors is around 3x-5x that of bus-priority deployments. A blended strategy often performs best for short and medium term outcomes.",
+    "summary": "Metro and bus priority solve different time horizons and work best as a combined strategy.",
+    "sectionTitles": ["Metro expansion", "Bus priority corridors"],
+    "points": [
+      "High capacity corridors",
+      "Long construction cycle",
+      "Higher upfront capital",
+      "Fast deployment",
+      "Wider route coverage",
+      "Lower per-km cost"
+    ],
+    "statistics": [
+      { "label": "Metro rollout", "value": "5-8 years" },
+      { "label": "Bus rollout", "value": "12-24 months" },
+      { "label": "Capex per km", "value": "Metro 3x-5x bus" }
+    ]
+  },
+  {
+    "type": "timeline",
+    "publication": "dh",
+    "articleFile": "examples/articles/timeline-india-ev-policy.md",
+    "headline": "How India's EV policy evolved over the last decade",
+    "subheadline": "A timeline of major policy and market milestones.",
+    "fullText": "India's EV transition has progressed through phased incentives, local manufacturing pushes, and charging infra policy updates. The policy journey can be grouped into 3 major phases over the decade. About 22 states and union territories now have dedicated EV policy frameworks. Public charging points have expanded by roughly 14x from early baseline levels. Over time, policy moved from pilot subsidies to targeted adoption and domestic ecosystem building.",
+    "summary": "India's EV shift moved from pilot incentives to scale-focused manufacturing and charging policies.",
+    "points": [
+      "Initial pilot incentives launched.",
+      "State-level EV policies accelerated.",
+      "Charging guidelines standardized.",
+      "Manufacturing incentives expanded.",
+      "Fleet electrification targets increased.",
+      "Battery ecosystem investments deepened."
+    ],
+    "statistics": [
+      { "label": "Policy phases", "value": "3" },
+      { "label": "State EV policies", "value": "22" },
+      { "label": "Public charger growth", "value": "14x" }
+    ]
+  },
+  {
+    "type": "howto",
+    "publication": "dh",
+    "articleFile": "examples/articles/howto-verify-viral-claim.md",
+    "headline": "How to verify a viral claim before sharing",
+    "subheadline": "A practical newsroom-style verification checklist.",
+    "fullText": "Misinformation spreads quickly through screenshots, cropped videos, and old photos shared as current events. A practical verification workflow uses 6 core steps before publication. Editors should complete at least 2 independent source checks before finalizing a verdict. Basic verification can usually be completed in about 5-20 minutes for most daily newsroom claims.",
+    "summary": "A simple verification workflow reduces false shares and improves reporting accuracy.",
+    "points": [
+      "Identify the original source post.",
+      "Run reverse image or keyframe search.",
+      "Check date, location, and context.",
+      "Compare with trusted official sources.",
+      "Look for prior fact checks.",
+      "Publish with evidence links."
+    ],
+    "statistics": [
+      { "label": "Core steps", "value": "6" },
+      { "label": "Source checks minimum", "value": "2" },
+      { "label": "Verification time", "value": "5-20 minutes" }
+    ]
+  },
+  {
+    "type": "brief",
+    "publication": "dh",
+    "articleFile": "examples/articles/brief-budget-quick-brief.md",
+    "headline": "Union budget quick brief: what changed this year",
+    "subheadline": "The key takeaways in a compact briefing format.",
+    "fullText": "This year's budget focuses on infrastructure continuity, sectoral incentives, and fiscal glide path discipline. Capital expenditure allocation is up by about 11% year-on-year. The fiscal deficit target is positioned at 5.1% for the current planning cycle. Analysts highlight a 12-24 month execution window as the key determinant of real outcomes.",
+    "summary": "The budget emphasizes infrastructure continuity, selective incentives, and execution discipline.",
+    "points": [
+      "Infrastructure spending remains central.",
+      "Targeted incentives for select sectors.",
+      "Fiscal roadmap retained with caution.",
+      "Implementation pace is critical.",
+      "Capex execution will define outcomes.",
+      "State alignment remains a key variable."
+    ],
+    "statistics": [
+      { "label": "Capex change", "value": "+11%" },
+      { "label": "Fiscal deficit target", "value": "5.1%" },
+      { "label": "Execution horizon", "value": "12-24 months" }
+    ]
+  },
+  {
+    "type": "general",
+    "publication": "dh",
+    "articleFile": "examples/articles/general-digital-newsroom-quarter.md",
+    "headline": "What to watch in the next quarter for digital newsrooms",
+    "subheadline": "Audience, product, and workflow priorities in one view.",
+    "fullText": "Newsrooms are balancing audience growth with subscription quality, short-form discoverability, and platform shifts. Editorial planning this quarter is concentrated around 3 focus areas: audience quality, workflow efficiency, and format diversification. Internal operations reviews show AI-assisted workflow usage has reached about 42% for repetitive production tasks. Most high-priority stories are now repackaged into at least 3 formats across article, infographic, and social surfaces.",
+    "summary": "Digital newsroom priorities now span audience quality, workflow automation, and multi-format publishing.",
+    "points": [
+      "Audience quality over raw traffic.",
+      "Retention metrics matter more than reach.",
+      "AI assists repetitive editorial tasks.",
+      "Cross-format publishing is now core.",
+      "Distribution risk across platforms is rising.",
+      "Analytics loops need faster turnaround."
+    ],
+    "statistics": [
+      { "label": "Primary focus areas", "value": "3" },
+      { "label": "AI workflow adoption", "value": "42%" },
+      { "label": "Formats per story", "value": "3" }
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "articleType": "comparison",
+  "summary": "Metro and bus priority solve different time horizons and work best as a combined strategy.",
+  "keyPoints": [
+    {
+      "title": "High capacity corridors",
+      "detail": "High capacity corridors"
+    },
+    {
+      "title": "Long construction cycle",
+      "detail": "Long construction cycle"
+    },
+    {
+      "title": "Higher upfront capital",
+      "detail": "Higher upfront capital"
+    },
+    {
+      "title": "Fast deployment",
+      "detail": "Fast deployment"
+    },
+    {
+      "title": "Wider route coverage",
+      "detail": "Wider route coverage"
+    },
+    {
+      "title": "Lower per",
+      "detail": "Lower per-km cost"
+    }
+  ],
+  "sectionTitles": [
+    "Metro expansion",
+    "Bus priority corridors"
+  ],
+  "statistics": [
+    {
+      "label": "Metro rollout",
+      "value": "5-8 years"
+    },
+    {
+      "label": "Bus rollout",
+      "value": "12-24 months"
+    },
+    {
+      "label": "Capex per km",
+      "value": "Metro 3x-5x bus"
+    }
+  ],
+  "headline": "Metro vs bus priority: what improves commute time faster?",
+  "article": {
+    "headline": "Metro vs bus priority: what improves commute time faster?",
+    "subheadline": "A side-by-side comparison for urban mobility planning.",
+    "heroImageUrl": "",
+    "source_url": "",
+    "slug": "comparison-demo"
+  }
+}

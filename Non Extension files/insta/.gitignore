@@ -1,0 +1,5 @@
+# Keep credentials private
+config.json
+
+# Node modules if you add any dependencies
+node_modules/

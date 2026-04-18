@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Varta Setu Checker</title>
+    <meta
+      name="description"
+      content="Syndicated-print checker with publication toggle and CMS/public preview links."
+    />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell app-shell-wide">
+      <a class="app-home-button" href="/" data-preserve-bridge>Home</a>
+
+      <main class="layout">
+        <section class="panel vsc-panel">
+          <p class="section-kicker">Module</p>
+          <h1 class="vsc-title">Varta Setu Checker</h1>
+          <p class="story-dek vsc-subtitle">
+            Check `syndicated-print` stories with publication-aware fetch: PV toggle hits
+            Prajavani APIs, DH toggle hits Deccan Herald APIs.
+          </p>
+
+          <div class="vsc-controls">
+            <div class="vsc-row vsc-row-publication">
+              <span class="vsc-label">Publication</span>
+              <label class="vsc-radio">
+                <input type="radio" name="publication" value="dh" checked />
+                <span>DH</span>
+              </label>
+              <label class="vsc-radio">
+                <input type="radio" name="publication" value="prajavani" />
+                <span>PV</span>
+              </label>
+            </div>
+
+            <div class="vsc-row vsc-row-split">
+              <label class="vsc-field">
+                <span>From Date</span>
+                <input id="fromDate" type="date" />
+              </label>
+              <label class="vsc-field">
+                <span>To Date</span>
+                <input id="toDate" type="date" />
+              </label>
+            </div>
+
+            <div class="vsc-row vsc-row-split">
+              <label class="vsc-checkbox">
+                <input id="withoutHero" type="checkbox" />
+                <span>Only without hero image</span>
+              </label>
+              <label class="vsc-field">
+                <span>Search On Current Page</span>
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search headline, story ID, or section"
+                />
+              </label>
+            </div>
+
+            <div class="vsc-row vsc-row-actions">
+              <button id="fetchButton" type="button">Fetch</button>
+              <button id="copyButton" type="button">Copy current results</button>
+              <button id="prevButton" type="button" disabled>Prev</button>
+              <button id="nextButton" type="button" disabled>Next</button>
+              <span id="pageStatus" class="vsc-page-status"></span>
+            </div>
+          </div>
+
+          <p id="bridgeHint" class="vsc-status vsc-status-bridge"></p>
+          <p id="statusLine" class="vsc-status">Ready. Choose filters and click Fetch.</p>
+          <p id="resultMeta" class="vsc-status vsc-status-detail"></p>
+        </section>
+
+        <section class="panel vsc-results-panel">
+          <div id="results" class="vsc-results">
+            <div class="vsc-empty">No stories loaded yet.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../chrome-shim.js"></script>
+    <script src="../bridge-links.js"></script>
+    <script src="./varta-setu-checker.js"></script>
+  </body>
+</html>

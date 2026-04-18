@@ -1,0 +1,58 @@
+{
+  "summary": "Exit polls suggest the ruling Maha Yuti bloc could gain ground in Mumbai's BMC, while the Thackeray-led camp risks losing long-held control.",
+  "keyPoints": [
+    {
+      "title": "Maha Yuti projected to sweep Mumbai",
+      "detail": "Exit polls indicate the ruling bloc could dominate the BMC elections."
+    },
+    {
+      "title": "Thackeray camp faces potential defeat",
+      "detail": "Projections point to a possible loss of BMC control for the Shiv Sena faction."
+    },
+    {
+      "title": "Maha Yuti seeks to capture BMC",
+      "detail": "The alliance aims to win the country's richest municipal corporation."
+    },
+    {
+      "title": "Thackerays risk losing 25-year stronghold",
+      "detail": "The family has controlled BMC for over a quarter century and faces their toughest challenge."
+    },
+    {
+      "title": "Maha Yuti banking on state momentum",
+      "detail": "The bloc hopes to translate recent assembly wins into civic poll success."
+    },
+    {
+      "title": "Thackeray camp struggles post-split",
+      "detail": "The party continues to face challenges after the Shiv Sena division."
+    }
+  ],
+  "articleType": "comparison",
+  "sectionTitles": [
+    "Maha Yuti Bloc",
+    "Thackeray-led Camp"
+  ],
+  "statistics": [
+    {
+      "label": "Municipal corporations",
+      "value": "29",
+      "type": "number"
+    },
+    {
+      "label": "BMC wards",
+      "value": "227",
+      "type": "number"
+    },
+    {
+      "label": "Last BMC term ended",
+      "value": "March 7, 2022",
+      "type": "date"
+    }
+  ],
+  "article": {
+    "slug": "india/maharashtra/maharashtra-civic-polls-maha-yuti-to-sweep-mumbai-exit-polls-favour-bjp-allies-predict-blow-to-thackerays-bmc-3863433",
+    "url": "https://www.deccanherald.com/india/maharashtra/maharashtra-civic-polls-maha-yuti-to-sweep-mumbai-exit-polls-favour-bjp-allies-predict-blow-to-thackerays-bmc-3863433",
+    "headline": "Maharashtra civic polls | Maha Yuti to sweep Mumbai? Exit polls favour BJP & allies, predict blow to Thackerays",
+    "heroImageS3Key": "deccanherald/2026-01-15/ct7026on/bmc.jpg",
+    "heroImageUrl": "https://media.assettype.com/deccanherald/2026-01-15/ct7026on/bmc.jpg"
+  }
+}

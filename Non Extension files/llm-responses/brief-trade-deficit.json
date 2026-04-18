@@ -1,0 +1,65 @@
+{
+  "summary": "India's December trade deficit widened to $25.04 billion as imports rose faster than exports amid global headwinds.",
+  "keyPoints": [
+    {
+      "title": "Deficit at $25.04 billion",
+      "detail": "December 2025 gap widened compared to prior months."
+    },
+    {
+      "title": "Exports at $38.51 billion",
+      "detail": "Exports rose 1.87 per cent year-on-year."
+    },
+    {
+      "title": "Imports at $63.55 billion",
+      "detail": "Imports climbed 8.7 per cent versus December 2024."
+    },
+    {
+      "title": "Wider than Dec 2024",
+      "detail": "Deficit was $20.63 billion a year earlier."
+    },
+    {
+      "title": "Above November 2025",
+      "detail": "November deficit stood at $24.53 billion."
+    }
+  ],
+  "articleType": "brief",
+  "sectionTitles": [
+    "Deficit Snapshot",
+    "Trade Flows",
+    "Comparative Context"
+  ],
+  "statistics": [
+    {
+      "label": "Trade deficit",
+      "value": "$25.04 billion",
+      "type": "metric"
+    },
+    {
+      "label": "Exports",
+      "value": "$38.51 billion",
+      "type": "metric"
+    },
+    {
+      "label": "Imports",
+      "value": "$63.55 billion",
+      "type": "metric"
+    },
+    {
+      "label": "Export growth",
+      "value": "1.87 per cent",
+      "type": "percentage"
+    },
+    {
+      "label": "Import growth",
+      "value": "8.7 per cent",
+      "type": "percentage"
+    }
+  ],
+  "article": {
+    "slug": "business/indias-trade-deficit-widens-to-2504-billion-in-december-3863703",
+    "url": "https://www.deccanherald.com/business/indias-trade-deficit-widens-to-2504-billion-in-december-3863703",
+    "headline": "India's trade deficit widens to $25.04 billion in December",
+    "heroImageS3Key": "deccanherald/2026-01-15/ogaqjeim/file807tkberwj9sgxiepk.jpg",
+    "heroImageUrl": "https://media.assettype.com/deccanherald/2026-01-15/ogaqjeim/file807tkberwj9sgxiepk.jpg"
+  }
+}

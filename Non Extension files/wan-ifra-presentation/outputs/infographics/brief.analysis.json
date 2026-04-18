@@ -1,0 +1,48 @@
+{
+  "articleType": "brief",
+  "summary": "The budget emphasizes infrastructure continuity, selective incentives, and execution discipline.",
+  "keyPoints": [
+    {
+      "title": "Infrastructure spending remains central",
+      "detail": "Infrastructure spending remains central."
+    },
+    {
+      "title": "Targeted incentives for select sectors",
+      "detail": "Targeted incentives for select sectors."
+    },
+    {
+      "title": "Fiscal roadmap retained with caution",
+      "detail": "Fiscal roadmap retained with caution."
+    },
+    {
+      "title": "Implementation pace is critical",
+      "detail": "Implementation pace is critical."
+    },
+    {
+      "title": "Capex execution will define outcomes",
+      "detail": "Capex execution will define outcomes."
+    },
+    {
+      "title": "State alignment remains a key variable",
+      "detail": "State alignment remains a key variable."
+    }
+  ],
+  "sectionTitles": [
+    "Side 1",
+    "Side 2"
+  ],
+  "statistics": [
+    {
+      "label": "Capex change",
+      "value": "+11%"
+    },
+    {
+      "label": "Fiscal deficit target",
+      "value": "5.1%"
+    },
+    {
+      "label": "Execution horizon",
+      "value": "12-24 months"
+    }
+  ]
+}

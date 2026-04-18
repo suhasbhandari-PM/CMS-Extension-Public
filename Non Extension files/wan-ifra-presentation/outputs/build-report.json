@@ -1,0 +1,134 @@
+[
+  {
+    "type": "explainer",
+    "publication": "dh",
+    "sourceFile": "article-type-examples.json",
+    "files": {
+      "html": "outputs\\infographics\\dh.explainer.html",
+      "analysis": "outputs\\infographics\\dh.explainer.analysis.json",
+      "editor": "outputs\\infographics\\dh.explainer.editor.json",
+      "instagram": "outputs\\instagram\\dh.explainer.post.json"
+    }
+  },
+  {
+    "type": "comparison",
+    "publication": "dh",
+    "sourceFile": "article-type-examples.json",
+    "files": {
+      "html": "outputs\\infographics\\dh.comparison.html",
+      "analysis": "outputs\\infographics\\dh.comparison.analysis.json",
+      "editor": "outputs\\infographics\\dh.comparison.editor.json",
+      "instagram": "outputs\\instagram\\dh.comparison.post.json"
+    }
+  },
+  {
+    "type": "timeline",
+    "publication": "dh",
+    "sourceFile": "article-type-examples.json",
+    "files": {
+      "html": "outputs\\infographics\\dh.timeline.html",
+      "analysis": "outputs\\infographics\\dh.timeline.analysis.json",
+      "editor": "outputs\\infographics\\dh.timeline.editor.json",
+      "instagram": "outputs\\instagram\\dh.timeline.post.json"
+    }
+  },
+  {
+    "type": "howto",
+    "publication": "dh",
+    "sourceFile": "article-type-examples.json",
+    "files": {
+      "html": "outputs\\infographics\\dh.howto.html",
+      "analysis": "outputs\\infographics\\dh.howto.analysis.json",
+      "editor": "outputs\\infographics\\dh.howto.editor.json",
+      "instagram": "outputs\\instagram\\dh.howto.post.json"
+    }
+  },
+  {
+    "type": "brief",
+    "publication": "dh",
+    "sourceFile": "article-type-examples.json",
+    "files": {
+      "html": "outputs\\infographics\\dh.brief.html",
+      "analysis": "outputs\\infographics\\dh.brief.analysis.json",
+      "editor": "outputs\\infographics\\dh.brief.editor.json",
+      "instagram": "outputs\\instagram\\dh.brief.post.json"
+    }
+  },
+  {
+    "type": "general",
+    "publication": "dh",
+    "sourceFile": "article-type-examples.json",
+    "files": {
+      "html": "outputs\\infographics\\dh.general.html",
+      "analysis": "outputs\\infographics\\dh.general.analysis.json",
+      "editor": "outputs\\infographics\\dh.general.editor.json",
+      "instagram": "outputs\\instagram\\dh.general.post.json"
+    }
+  },
+  {
+    "type": "explainer",
+    "publication": "prajavani",
+    "sourceFile": "article-type-examples-pv.json",
+    "files": {
+      "html": "outputs\\infographics\\prajavani.explainer.html",
+      "analysis": "outputs\\infographics\\prajavani.explainer.analysis.json",
+      "editor": "outputs\\infographics\\prajavani.explainer.editor.json",
+      "instagram": "outputs\\instagram\\prajavani.explainer.post.json"
+    }
+  },
+  {
+    "type": "comparison",
+    "publication": "prajavani",
+    "sourceFile": "article-type-examples-pv.json",
+    "files": {
+      "html": "outputs\\infographics\\prajavani.comparison.html",
+      "analysis": "outputs\\infographics\\prajavani.comparison.analysis.json",
+      "editor": "outputs\\infographics\\prajavani.comparison.editor.json",
+      "instagram": "outputs\\instagram\\prajavani.comparison.post.json"
+    }
+  },
+  {
+    "type": "timeline",
+    "publication": "prajavani",
+    "sourceFile": "article-type-examples-pv.json",
+    "files": {
+      "html": "outputs\\infographics\\prajavani.timeline.html",
+      "analysis": "outputs\\infographics\\prajavani.timeline.analysis.json",
+      "editor": "outputs\\infographics\\prajavani.timeline.editor.json",
+      "instagram": "outputs\\instagram\\prajavani.timeline.post.json"
+    }
+  },
+  {
+    "type": "howto",
+    "publication": "prajavani",
+    "sourceFile": "article-type-examples-pv.json",
+    "files": {
+      "html": "outputs\\infographics\\prajavani.howto.html",
+      "analysis": "outputs\\infographics\\prajavani.howto.analysis.json",
+      "editor": "outputs\\infographics\\prajavani.howto.editor.json",
+      "instagram": "outputs\\instagram\\prajavani.howto.post.json"
+    }
+  },
+  {
+    "type": "brief",
+    "publication": "prajavani",
+    "sourceFile": "article-type-examples-pv.json",
+    "files": {
+      "html": "outputs\\infographics\\prajavani.brief.html",
+      "analysis": "outputs\\infographics\\prajavani.brief.analysis.json",
+      "editor": "outputs\\infographics\\prajavani.brief.editor.json",
+      "instagram": "outputs\\instagram\\prajavani.brief.post.json"
+    }
+  },
+  {
+    "type": "general",
+    "publication": "prajavani",
+    "sourceFile": "article-type-examples-pv.json",
+    "files": {
+      "html": "outputs\\infographics\\prajavani.general.html",
+      "analysis": "outputs\\infographics\\prajavani.general.analysis.json",
+      "editor": "outputs\\infographics\\prajavani.general.editor.json",
+      "instagram": "outputs\\instagram\\prajavani.general.post.json"
+    }
+  }
+]

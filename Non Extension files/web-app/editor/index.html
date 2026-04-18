@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hosted Instagram Carousel Editor</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto+Slab:wght@400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="editor-home-button" href="/" data-preserve-bridge>Home</a>
+
+    <div class="app">
+      <aside class="panel">
+        <h1>Carousel Editor</h1>
+        <section class="panel-group">
+          <h2 class="panel-group-label">Content</h2>
+
+        <div class="field">
+          <div class="label-row">
+            <label>Load Infographic</label>
+            <a id="dbRefresh" href="#" class="field-link">Refresh list</a>
+          </div>
+          <button id="openInfographicModal" type="button">Load Infographic</button>
+          <div class="status-line" id="dbStatus">Not connected</div>
+        </div>
+
+        <div class="field">
+          <label>Fetch hero image</label>
+          <div class="input-with-arrow">
+            <input id="storyUrlInput" type="url" placeholder="https://www.prajavani.net/news/... or /story/{id}" />
+            <button id="storyFetchHero" type="button" class="input-arrow" aria-label="Fetch hero image">
+              &gt;
+            </button>
+          </div>
+          <div class="status-line" id="storyFetchStatus"></div>
+        </div>
+
+        <div class="field" id="coverInsetField">
+          <label>Cover inset image</label>
+          <div class="input-with-arrow">
+            <input id="coverInsetUrlInput" type="url" placeholder="https://www.prajavani.net/news/... or image URL" />
+            <button id="coverInsetFetchButton" type="button" class="input-arrow" aria-label="Fetch cover inset image">
+              &gt;
+            </button>
+          </div>
+          <div class="status-line" id="coverInsetStatus"></div>
+          <label class="inline-check">
+            <input id="coverInsetEnabled" type="checkbox" />
+            Show/Hide inset
+          </label>
+          <button id="coverInsetClearButton" type="button">Delete inset</button>
+        </div>
+
+        <div class="field" id="includeItemBodyTextField" style="display: none;">
+          <label>
+            <input id="includeItemBodyText" type="checkbox" />
+            Include item body text
+          </label>
+        </div>
+
+        <div class="field" id="swapTitleBodyTextField" style="display: none;">
+          <label>
+            <input id="swapTitleBodyText" type="checkbox" />
+            Swap item title/body text
+          </label>
+        </div>
+
+        <div class="field" id="hideItemNumberingField" style="display: none;">
+          <label>
+            <input id="hideItemNumbering" type="checkbox" />
+            Remove item numbering
+          </label>
+        </div>
+
+        <div class="field" id="storyUrlEllipsisSettingsField" style="display: none;">
+          <label>Story URL Ellipsis</label>
+          <div class="setting-row">
+            <span>Title lines</span>
+            <span id="storyUrlTitleWordsValue">4</span>
+          </div>
+          <input id="storyUrlTitleWordsRange" type="range" min="1" max="10" step="1" value="4" />
+          <div class="setting-row">
+            <span>Body lines</span>
+            <span id="storyUrlBodyWordsValue">3</span>
+          </div>
+          <input id="storyUrlBodyWordsRange" type="range" min="1" max="15" step="1" value="3" />
+        </div>
+
+        <div class="field" id="storyFallbackHeroOpacityField" style="display: none;">
+          <label>Fallback Cover Hero Opacity</label>
+          <div class="setting-row">
+            <span>Opacity</span>
+            <span id="storyFallbackHeroOpacityValue">255</span>
+          </div>
+          <input id="storyFallbackHeroOpacityRange" type="range" min="0" max="255" step="1" value="255" />
+        </div>
+
+        <div class="field" id="horoscopeHeroFillField" style="display: none;">
+          <label>Sun sign bg</label>
+          <select id="horoscopeHeroFillSelect"></select>
+        </div>
+
+        <div class="field" id="horoscopeCardFillField" style="display: none;">
+          <label>Horoscope Card Fill</label>
+          <input id="horoscopeCardFillInput" type="color" value="#ffffff" />
+        </div>
+
+        </section>
+
+        <section class="panel-group">
+          <h2 class="panel-group-label" id="slideGroupLabel">Slide</h2>
+
+        <div class="field">
+          <select id="slideSelect"></select>
+        </div>
+
+        <div class="field">
+          <label>Hero Image Override (Current Slide)</label>
+          <input id="slideBgUrlInput" type="url" placeholder="Story URL or direct image URL" />
+          <button id="slideBgApply" type="button">Set from URL</button>
+          <input id="imageInput" type="file" accept="image/*" />
+          <button id="clearImage" type="button">Clear slide override</button>
+          <div class="status-line" id="slideBgStatus"></div>
+        </div>
+
+        <div class="field">
+          <div class="setting-row">
+            <span>Vertical Offset</span>
+            <span id="offsetRangeValue">0</span>
+          </div>
+          <input id="offsetRange" type="range" min="-300" max="300" value="0" />
+        </div>
+
+        <div class="field">
+          <div class="setting-row">
+            <span>Cover Overlay</span>
+            <span id="coverGradientRangeValue">220</span>
+          </div>
+          <input id="coverGradientRange" type="range" min="0" max="255" value="220" />
+        </div>
+
+        <div class="field">
+          <div class="setting-row">
+            <span>Gradient Height</span>
+            <span id="coverGradientHeightRangeValue">180</span>
+          </div>
+          <input id="coverGradientHeightRange" type="range" min="60" max="400" value="180" />
+        </div>
+
+        <div class="field">
+          <div class="setting-row">
+            <span>Non-cover Overlay Opacity</span>
+            <span id="nonCoverOverlayRangeValue">220</span>
+          </div>
+          <input id="nonCoverOverlayRange" type="range" min="0" max="255" value="220" />
+        </div>
+
+        <div class="field" style="display: none;">
+          <label>Outro Overlay Opacity</label>
+          <input id="outroOverlayRange" type="range" min="0" max="255" value="220" />
+        </div>
+
+        <div id="editorFields"></div>
+
+        </section>
+
+        <div class="actions-group">
+          <h2 class="panel-group-label">Export</h2>
+          <div class="actions-row">
+            <button id="exportAllPng" type="button">Export All JPGs</button>
+            <button id="exportReelVideo" type="button">Export Reel</button>
+          </div>
+        </div>
+
+        <div class="actions-group">
+          <h2 class="panel-group-label">Publish</h2>
+          <button id="postToPublicationInstagram" type="button">Post to DH Insta</button>
+          <div class="status-line" id="instagramPostingRoleStatus"></div>
+          <div class="status-line" id="postStatus"></div>
+          <div id="postProgressShell" class="instagram-post-progress-shell" hidden>
+            <div class="instagram-post-progress-meta">
+              <span class="instagram-post-progress-label">Instagram progress</span>
+              <span id="postProgressPercent" class="instagram-post-progress-percent">0%</span>
+            </div>
+            <div class="instagram-post-progress-track">
+              <div id="postProgressFill" class="instagram-post-progress-fill"></div>
+            </div>
+            <div id="postProgressDetail" class="status-line status-line-detail instagram-post-progress-detail"></div>
+          </div>
+        </div>
+
+        <div class="actions-group actions-admin">
+          <h2 class="panel-group-label">Admin</h2>
+          <div id="storageUsageField" class="field" hidden>
+            <div class="label-row">
+              <label>Supabase Storage</label>
+              <a id="storageUsageRefresh" href="#" class="field-link">Refresh usage</a>
+            </div>
+            <div id="storageUsageStatus" class="status-line"></div>
+            <div id="storageUsageDetail" class="status-line status-line-detail"></div>
+          </div>
+          <button id="testPostToInstagram" type="button">Test Post to IG</button>
+          <button id="cleanupInstagram" type="button" class="btn-danger">Cleanup Instagram Images</button>
+        </div>
+      </aside>
+
+      <main class="preview">
+        <button id="exportAllPngFloating" class="preview-export" type="button">
+          Export All JPGs
+        </button>
+        <button id="previewPrev" class="preview-nav preview-nav-left" type="button">
+          <span aria-hidden="true">←</span>
+          <span class="sr-only">Previous slide</span>
+        </button>
+        <div class="canvas-strip">
+          <div class="canvas-wrap ghost">
+            <canvas id="canvasPrev" width="1080" height="1350"></canvas>
+          </div>
+          <div class="canvas-wrap">
+            <video
+              id="canvasVideoPreview"
+              class="canvas-video-preview"
+              muted
+              playsinline
+              autoplay
+              loop
+              hidden
+            ></video>
+            <canvas id="canvas" width="1080" height="1350"></canvas>
+            <div id="dragHandle" class="drag-handle">Drag to move</div>
+          </div>
+          <div class="canvas-wrap ghost">
+            <canvas id="canvasNext" width="1080" height="1350"></canvas>
+          </div>
+        </div>
+        <button id="previewNext" class="preview-nav preview-nav-right" type="button">
+          <span aria-hidden="true">→</span>
+          <span class="sr-only">Next slide</span>
+        </button>
+      </main>
+    </div>
+
+    <div id="infographicModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-modal-close="true"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infographicModalTitle">
+        <div class="modal-header">
+          <h2 id="infographicModalTitle">Load</h2>
+          <button id="infographicModalClose" type="button" class="modal-close">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-tabs" role="tablist" aria-label="Load source">
+            <button
+              id="loadTabDatabase"
+              type="button"
+              class="modal-tab is-active"
+              data-load-tab-target="database"
+              role="tab"
+              aria-selected="true"
+            >
+              Infographic
+            </button>
+            <button
+              id="loadTabStory"
+              type="button"
+              class="modal-tab"
+              data-load-tab-target="story"
+              role="tab"
+              aria-selected="false"
+            >
+              Story URL
+            </button>
+          </div>
+
+          <section class="modal-tab-panel is-active" data-load-tab="database">
+            <input
+              id="infographicSearch"
+              type="search"
+              placeholder="Search by headline or CMS article ID..."
+              autocomplete="off"
+            />
+            <div id="infographicModalStatus" class="status-line">Loading...</div>
+            <div id="infographicList" class="modal-list"></div>
+          </section>
+
+          <section class="modal-tab-panel" data-load-tab="story" hidden>
+            <div class="field modal-field">
+              <label>Load listicle/photo/visual-story/horoscope to carousel</label>
+              <div class="input-with-arrow">
+                <input id="listicleUrlInput" type="url" placeholder="https://www.prajavani.net/news/... or /story/{id}" />
+                <button id="listicleLoadButton" type="button" class="input-arrow" aria-label="Load listicle, photo, visual-story, or horoscope to carousel">
+                  &gt;
+                </button>
+              </div>
+              <div class="status-line" id="listicleFetchStatus"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="carouselPolicyModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-carousel-policy-close="true"></div>
+      <div class="modal-card carousel-policy-modal-card" role="dialog" aria-modal="true" aria-labelledby="carouselPolicyModalTitle">
+        <div class="modal-header">
+          <h2 id="carouselPolicyModalTitle">Instagram Carousel Limits</h2>
+          <button id="carouselPolicyModalClose" type="button" class="modal-close">Close</button>
+        </div>
+        <div class="modal-body carousel-policy-modal-body">
+          <div id="carouselPolicyModalMessage" class="carousel-policy-modal-message"></div>
+          <div id="carouselPolicyModalStatus" class="status-line carousel-policy-modal-status"></div>
+          <div class="carousel-policy-modal-actions">
+            <button id="carouselPolicyModalUpload" type="button">
+              Upload to Supabase for Mobile QR
+            </button>
+            <button id="carouselPolicyModalDismiss" type="button" class="carousel-policy-modal-dismiss">
+              Close
+            </button>
+          </div>
+          <div id="carouselPolicySharePanel" class="mobile-share-panel" hidden>
+            <div class="mobile-share-heading">Mobile Link</div>
+            <a
+              id="carouselPolicyShareLink"
+              class="mobile-share-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            ></a>
+            <img id="carouselPolicyShareQr" class="mobile-share-qr" alt="QR code for mobile link" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="postConfirmationModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-post-confirm-close="true"></div>
+      <div
+        class="modal-card post-confirmation-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="postConfirmationModalTitle"
+      >
+        <div class="modal-header">
+          <h2 id="postConfirmationModalTitle">Confirm Instagram Post</h2>
+          <button id="postConfirmationModalClose" type="button" class="modal-close">Close</button>
+        </div>
+        <div class="modal-body post-confirmation-modal-body">
+          <div class="post-confirmation-modal-scroll">
+            <p id="postConfirmationModalMessage" class="post-confirmation-modal-message"></p>
+            <div id="postConfirmationModalPreview" class="post-confirmation-preview" hidden>
+              <div id="postConfirmationModalMeta" class="post-confirmation-preview-meta"></div>
+              <div class="post-confirmation-preview-card">
+                <div class="post-confirmation-preview-heading">Post Preview</div>
+                <pre id="postConfirmationModalPreviewText" class="post-confirmation-preview-text"></pre>
+              </div>
+              <label class="post-confirmation-preview-field" for="postConfirmationModalCaptionInput">
+                <span>Caption</span>
+                <textarea
+                  id="postConfirmationModalCaptionInput"
+                  class="post-confirmation-preview-input"
+                  rows="5"
+                ></textarea>
+              </label>
+              <label class="post-confirmation-preview-field" for="postConfirmationModalHashtagsInput">
+                <span>Hashtags</span>
+                <textarea
+                  id="postConfirmationModalHashtagsInput"
+                  class="post-confirmation-preview-input"
+                  rows="3"
+                ></textarea>
+              </label>
+            </div>
+          </div>
+          <div class="post-confirmation-modal-actions">
+            <button id="postConfirmationModalConfirm" type="button">Post now</button>
+            <button
+              id="postConfirmationModalCancel"
+              type="button"
+              class="post-confirmation-modal-cancel"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="reelPreviewModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-reel-preview-close="true"></div>
+      <div
+        class="modal-card reel-preview-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reelPreviewModalTitle"
+      >
+        <div class="modal-header">
+          <h2 id="reelPreviewModalTitle">Reel Preview</h2>
+          <button id="reelPreviewModalClose" type="button" class="modal-close">Close</button>
+        </div>
+        <div class="modal-body reel-preview-modal-body">
+          <div class="reel-progress-track">
+            <div id="reelPreviewProgress" class="reel-progress-fill" hidden></div>
+          </div>
+          <div class="reel-preview-player-shell">
+            <video
+              id="reelPreviewVideo"
+              class="reel-preview-video"
+              controls
+              playsinline
+              preload="metadata"
+              hidden
+            ></video>
+          </div>
+          <div class="reel-preview-footer">
+            <div id="reelPreviewMeta" class="reel-preview-meta"></div>
+            <div id="reelPreviewStatus" class="status-line"></div>
+            <a
+              id="reelPreviewOpenLink"
+              class="mobile-share-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              Open rendered video
+            </a>
+            <div class="reel-preview-actions">
+              <button id="reelPreviewDownload" type="button">Export Video</button>
+              <button id="reelPreviewDismiss" type="button" class="post-confirmation-modal-cancel">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <img id="carouselArrow" src="./Arrow for carousel.svg" alt="" style="display: none;" />
+    <script src="../chrome-shim.js"></script>
+    <script src="../bridge-links.js"></script>
+    <script src="../supabase-config.js"></script>
+    <script src="../shared-utils.js"></script>
+    <script src="../web-auth.js"></script>
+    <script src="../editor-auth-guard.js"></script>
+    <script src="text-utils.js"></script>
+    <script src="slide-model.js"></script>
+    <script src="story-fetch.js"></script>
+    <script src="ui-controls.js"></script>
+    <script src="slide-background-override.js"></script>
+    <script src="live-image-editor.js"></script>
+    <script src="cover-inset.js"></script>
+    <script src="cover-inset-editor.js"></script>
+    <script src="load-modal.js"></script>
+    <script src="listicle-media.js"></script>
+    <script src="horoscope-icons.js"></script>
+    <script src="story-extractor.js"></script>
+    <script src="infographic-creator.js"></script>
+    <script src="video-background.js"></script>
+    <script src="video-export.js"></script>
+    <script src="video-slide-insertion.js"></script>
+    <script src="story-carousel-slides.js"></script>
+    <script src="carousel-policy-modal.js"></script>
+    <script src="post-confirmation-modal.js"></script>
+    <script src="instagram-post-progress.js"></script>
+    <script src="reel-preview-modal.js"></script>
+    <script src="storage-usage.js"></script>
+    <script src="reel-export-model.js"></script>
+    <script src="reel-render-client.js"></script>
+    <script src="mobile-share.js"></script>
+    <script src="instagram-direct-post.js"></script>
+    <script src="renderers.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

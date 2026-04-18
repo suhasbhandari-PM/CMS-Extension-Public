@@ -1,0 +1,56 @@
+{
+  "articleType": "explainer",
+  "summary": "Bengaluru's water stress is driven by demand growth, leakages, and delayed supply upgrades.",
+  "keyPoints": [
+    {
+      "title": "Demand has increased faster than supply planning",
+      "detail": "Demand has increased faster than supply planning."
+    },
+    {
+      "title": "Distribution losses reduce usable water",
+      "detail": "Distribution losses reduce usable water."
+    },
+    {
+      "title": "Groundwater recharge is uneven across wards",
+      "detail": "Groundwater recharge is uneven across wards."
+    },
+    {
+      "title": "Summer shortages now start earlier each year",
+      "detail": "Summer shortages now start earlier each year."
+    },
+    {
+      "title": "Pipeline upgrades lag city expansion",
+      "detail": "Pipeline upgrades lag city expansion."
+    },
+    {
+      "title": "Local reuse programs remain limited",
+      "detail": "Local reuse programs remain limited."
+    }
+  ],
+  "sectionTitles": [
+    "Side 1",
+    "Side 2"
+  ],
+  "statistics": [
+    {
+      "label": "Population served",
+      "value": "13 million"
+    },
+    {
+      "label": "Non-revenue water",
+      "value": "35%"
+    },
+    {
+      "label": "Summer tanker demand",
+      "value": "2.0x winter"
+    }
+  ],
+  "headline": "Why Bengaluru's water stress is becoming a year-round issue",
+  "article": {
+    "headline": "Why Bengaluru's water stress is becoming a year-round issue",
+    "subheadline": "A quick explainer on demand, supply, and policy gaps.",
+    "heroImageUrl": "",
+    "source_url": "",
+    "slug": "explainer-demo"
+  }
+}

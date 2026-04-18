@@ -1,0 +1,41 @@
+/* Container for both buttons */
+#cms-tools-container {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column; /* Stack buttons vertically */
+  gap: 10px; /* Space between buttons */
+  align-items: flex-end; /* Align buttons to the right */
+}
+
+/* Shared style for all buttons in the container */
+.cms-tool-button {
+  padding: 10px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.cms-tool-button:hover {
+  background-color: #0056b3;
+}
+
+.cms-tool-button:active {
+    background-color: #004085;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    transform: translateY(1px);
+}
+
+.cms-tool-button:disabled {
+    background-color: #5a6268;
+    cursor: not-allowed;
+    opacity: 0.7;
+}

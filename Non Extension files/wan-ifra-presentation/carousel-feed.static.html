@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instagram Style Carousel Feed</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --panel: #ffffff;
+        --line: #dbdbdb;
+        --text: #111111;
+        --muted: #737373;
+        --accent: #0095f6;
+      }
+
+      * {
+        box-sizing: border-box;
+        border-radius: 0 !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .feed {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 470px;
+        height: 100dvh;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: var(--panel);
+      }
+
+      .feed::-webkit-scrollbar {
+        display: none;
+      }
+
+      .post {
+        height: 100dvh;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        padding-top: 18px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+
+      .carousel {
+        width: 80%;
+        margin: 0 auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        display: flex;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .carousel::-webkit-scrollbar {
+        display: none;
+      }
+
+      .slide {
+        flex: 0 0 100%;
+        width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        aspect-ratio: 4 / 5;
+        background: #070707;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .dots {
+        width: 80%;
+        margin: 0 auto;
+        min-height: 18px;
+        padding: 8px 10px 2px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: #4b4b4b;
+        border-radius: 50% !important;
+      }
+
+      .dot.active {
+        background: var(--accent);
+      }
+
+      .open-wrap {
+        width: 80%;
+        margin: 0 auto;
+        margin-top: 0;
+        padding: 0;
+      }
+
+      .open-article {
+        display: block;
+        width: 100%;
+        text-align: center;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 42px;
+        height: 42px;
+        border-top: 1px solid #006a7e;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        color: #ffffff;
+        background: #0091ac;
+      }
+
+      .open-article:hover {
+        background: #007f98;
+      }
+
+      .open-article:active {
+        background: #006f84;
+      }
+
+      .desktop-side {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 62px;
+        border: 1px solid #2e2e2e;
+        background: #111111;
+        color: #f5f5f5;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 40;
+        display: none;
+      }
+
+      .desktop-side:active {
+        background: #1c1c1c;
+      }
+
+      .desktop-side.left {
+        left: max(16px, calc(50% - 340px));
+      }
+
+      .desktop-side.right {
+        right: max(16px, calc(50% - 340px));
+      }
+
+      @media (min-width: 980px) {
+        .desktop-side {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="feed" class="feed"></main>
+    <button id="desktopPrev" class="desktop-side left" type="button" aria-label="Previous slide">&#8249;</button>
+    <button id="desktopNext" class="desktop-side right" type="button" aria-label="Next slide">&#8250;</button>
+
+    <script>
+      const DATA = [
+    {
+        "title":  "how india s ev policy evolved over the last decade",
+        "path":  "2026-02-13/how-india-s-ev-policy-evolved-over-the-last-decade/",
+        "articleUrl": "https://dh-sandbox-web.quintype.io/education/how-indias-ev-policy-evolved-over-the-last-decade-1400237",
+        "updatedAt":  "2026-02-13T05:28:56.322Z",
+        "slides":  [
+                       {
+                           "name":  "slide-01-1770960532704.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-india-s-ev-policy-evolved-over-the-last-decade/slide-01-1770960532704.jpg"
+                       },
+                       {
+                           "name":  "slide-02-1770960532704.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-india-s-ev-policy-evolved-over-the-last-decade/slide-02-1770960532704.jpg"
+                       },
+                       {
+                           "name":  "slide-03-1770960532704.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-india-s-ev-policy-evolved-over-the-last-decade/slide-03-1770960532704.jpg"
+                       },
+                       {
+                           "name":  "slide-04-1770960532704.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-india-s-ev-policy-evolved-over-the-last-decade/slide-04-1770960532704.jpg"
+                       },
+                       {
+                           "name":  "slide-05-1770960532704.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-india-s-ev-policy-evolved-over-the-last-decade/slide-05-1770960532704.jpg"
+                       },
+                       {
+                           "name":  "slide-06-1770960532704.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-india-s-ev-policy-evolved-over-the-last-decade/slide-06-1770960532704.jpg"
+                       }
+                   ]
+    },
+    {
+        "title":  "how to verify a viral claim before sharing",
+        "path":  "2026-02-13/how-to-verify-a-viral-claim-before-sharing/",
+        "articleUrl": "https://dh-sandbox-web.quintype.io/education/how-to-verify-a-viral-claim-before-sharing-1400234",
+        "updatedAt":  "2026-02-13T05:27:50.731Z",
+        "slides":  [
+                       {
+                           "name":  "slide-01-1770960467323.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-to-verify-a-viral-claim-before-sharing/slide-01-1770960467323.jpg"
+                       },
+                       {
+                           "name":  "slide-02-1770960467323.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-to-verify-a-viral-claim-before-sharing/slide-02-1770960467323.jpg"
+                       },
+                       {
+                           "name":  "slide-03-1770960467323.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-to-verify-a-viral-claim-before-sharing/slide-03-1770960467323.jpg"
+                       },
+                       {
+                           "name":  "slide-04-1770960467323.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-to-verify-a-viral-claim-before-sharing/slide-04-1770960467323.jpg"
+                       },
+                       {
+                           "name":  "slide-05-1770960467323.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-to-verify-a-viral-claim-before-sharing/slide-05-1770960467323.jpg"
+                       },
+                       {
+                           "name":  "slide-06-1770960467323.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/how-to-verify-a-viral-claim-before-sharing/slide-06-1770960467323.jpg"
+                       }
+                   ]
+    },
+    {
+        "title":  "what to watch in the next quarter for digital news",
+        "path":  "2026-02-13/what-to-watch-in-the-next-quarter-for-digital-news/",
+        "articleUrl": "https://dh-sandbox-web.quintype.io/education/what-to-watch-in-the-next-quarter-for-digital-newsrooms-1400235",
+        "updatedAt":  "2026-02-13T05:26:35.808Z",
+        "slides":  [
+                       {
+                           "name":  "slide-01-1770960392130.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/what-to-watch-in-the-next-quarter-for-digital-news/slide-01-1770960392130.jpg"
+                       },
+                       {
+                           "name":  "slide-02-1770960392130.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/what-to-watch-in-the-next-quarter-for-digital-news/slide-02-1770960392130.jpg"
+                       },
+                       {
+                           "name":  "slide-03-1770960392130.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/what-to-watch-in-the-next-quarter-for-digital-news/slide-03-1770960392130.jpg"
+                       },
+                       {
+                           "name":  "slide-04-1770960392130.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/what-to-watch-in-the-next-quarter-for-digital-news/slide-04-1770960392130.jpg"
+                       },
+                       {
+                           "name":  "slide-05-1770960392130.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/what-to-watch-in-the-next-quarter-for-digital-news/slide-05-1770960392130.jpg"
+                       },
+                       {
+                           "name":  "slide-06-1770960392130.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/what-to-watch-in-the-next-quarter-for-digital-news/slide-06-1770960392130.jpg"
+                       }
+                   ]
+    },
+    {
+        "title":  "why bengaluru s water stress is becoming a year ro",
+        "path":  "2026-02-13/why-bengaluru-s-water-stress-is-becoming-a-year-ro/",
+        "articleUrl": "https://dh-sandbox-web.quintype.io/education/why-bengalurus-water-stress-is-becoming-a-year-round-issue-1400239",
+        "updatedAt":  "2026-02-13T05:24:38.999Z",
+        "slides":  [
+                       {
+                           "name":  "slide-01-1770960275466.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/why-bengaluru-s-water-stress-is-becoming-a-year-ro/slide-01-1770960275466.jpg"
+                       },
+                       {
+                           "name":  "slide-02-1770960275466.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/why-bengaluru-s-water-stress-is-becoming-a-year-ro/slide-02-1770960275466.jpg"
+                       },
+                       {
+                           "name":  "slide-03-1770960275466.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/why-bengaluru-s-water-stress-is-becoming-a-year-ro/slide-03-1770960275466.jpg"
+                       },
+                       {
+                           "name":  "slide-04-1770960275466.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/why-bengaluru-s-water-stress-is-becoming-a-year-ro/slide-04-1770960275466.jpg"
+                       },
+                       {
+                           "name":  "slide-05-1770960275466.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/why-bengaluru-s-water-stress-is-becoming-a-year-ro/slide-05-1770960275466.jpg"
+                       },
+                       {
+                           "name":  "slide-06-1770960275466.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/why-bengaluru-s-water-stress-is-becoming-a-year-ro/slide-06-1770960275466.jpg"
+                       }
+                   ]
+    },
+    {
+        "title":  "metro vs bus priority what improves commute time f",
+        "path":  "2026-02-13/metro-vs-bus-priority-what-improves-commute-time-f/",
+        "articleUrl": "https://dh-sandbox-web.quintype.io/education/metro-vs-bus-priority-what-improves-commute-time-faster-1400238",
+        "updatedAt":  "2026-02-13T05:15:20.423Z",
+        "slides":  [
+                       {
+                           "name":  "slide-01-1770959716595.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/metro-vs-bus-priority-what-improves-commute-time-f/slide-01-1770959716595.jpg"
+                       },
+                       {
+                           "name":  "slide-02-1770959716595.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/metro-vs-bus-priority-what-improves-commute-time-f/slide-02-1770959716595.jpg"
+                       },
+                       {
+                           "name":  "slide-03-1770959716595.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/metro-vs-bus-priority-what-improves-commute-time-f/slide-03-1770959716595.jpg"
+                       },
+                       {
+                           "name":  "slide-04-1770959716595.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/metro-vs-bus-priority-what-improves-commute-time-f/slide-04-1770959716595.jpg"
+                       },
+                       {
+                           "name":  "slide-05-1770959716595.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/metro-vs-bus-priority-what-improves-commute-time-f/slide-05-1770959716595.jpg"
+                       },
+                       {
+                           "name":  "slide-06-1770959716595.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/metro-vs-bus-priority-what-improves-commute-time-f/slide-06-1770959716595.jpg"
+                       }
+                   ]
+    },
+    {
+        "title":  "union budget quick brief what changed this year",
+        "path":  "2026-02-13/union-budget-quick-brief-what-changed-this-year/",
+        "articleUrl": "https://dh-sandbox-web.quintype.io/education/union-budget-quick-brief-what-changed-this-year-1400236",
+        "updatedAt":  "2026-02-13T05:09:07.697Z",
+        "slides":  [
+                       {
+                           "name":  "slide-01-1770959344244.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/union-budget-quick-brief-what-changed-this-year/slide-01-1770959344244.jpg"
+                       },
+                       {
+                           "name":  "slide-02-1770959344244.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/union-budget-quick-brief-what-changed-this-year/slide-02-1770959344244.jpg"
+                       },
+                       {
+                           "name":  "slide-03-1770959344244.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/union-budget-quick-brief-what-changed-this-year/slide-03-1770959344244.jpg"
+                       },
+                       {
+                           "name":  "slide-04-1770959344244.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/union-budget-quick-brief-what-changed-this-year/slide-04-1770959344244.jpg"
+                       },
+                       {
+                           "name":  "slide-05-1770959344244.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/union-budget-quick-brief-what-changed-this-year/slide-05-1770959344244.jpg"
+                       },
+                       {
+                           "name":  "slide-06-1770959344244.jpg",
+                           "url":  "https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/instagram-temp/2026-02-13/union-budget-quick-brief-what-changed-this-year/slide-06-1770959344244.jpg"
+                       }
+                   ]
+    }
+];
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function buildArticleUrl(item) {
+        if (item && item.articleUrl) return item.articleUrl;
+        const q = encodeURIComponent(item?.title || "article");
+        return `https://www.deccanherald.com/search?q=${q}`;
+      }
+
+      function dotsMarkup(count) {
+        const n = Math.max(1, Number(count) || 1);
+        let html = "";
+        for (let i = 0; i < n; i += 1) {
+          html += `<span class="dot${i === 0 ? " active" : ""}" data-dot="${i}"></span>`;
+        }
+        return html;
+      }
+
+      function postMarkup(item, idx) {
+        const slides = Array.isArray(item.slides) ? item.slides : [];
+        const slidesHtml = slides
+          .map(
+            (slide) => `
+            <div class="slide">
+              <img loading="lazy" src="${escapeHtml(slide.url)}" alt="${escapeHtml(slide.name || item.title || "slide")}" />
+            </div>
+          `
+          )
+          .join("");
+
+        const articleUrl = buildArticleUrl(item);
+
+        return `
+          <article class="post" data-post="${idx}">
+            <div class="carousel" data-carousel="${idx}">
+              ${slidesHtml}
+            </div>
+
+            <div class="dots" data-dots="${idx}">
+              ${dotsMarkup(slides.length)}
+            </div>
+
+            <div class="open-wrap">
+              <a class="open-article" href="${escapeHtml(articleUrl)}" target="_blank" rel="noreferrer">Open article</a>
+            </div>
+          </article>
+        `;
+      }
+
+      function setActiveDot(postIndex, dotIndex) {
+        const dots = document.querySelectorAll(`[data-dots="${postIndex}"] .dot`);
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === dotIndex);
+        });
+      }
+
+      function initCarouselSync() {
+        const carousels = document.querySelectorAll(".carousel[data-carousel]");
+        carousels.forEach((carousel) => {
+          let rafId = 0;
+          const postIndex = Number(carousel.dataset.carousel);
+
+          const update = () => {
+            rafId = 0;
+            const width = carousel.clientWidth || 1;
+            const raw = carousel.scrollLeft / width;
+            const idx = Math.max(0, Math.round(raw));
+            setActiveDot(postIndex, idx);
+          };
+
+          carousel.addEventListener(
+            "scroll",
+            () => {
+              if (rafId) return;
+              rafId = requestAnimationFrame(update);
+            },
+            { passive: true }
+          );
+
+          update();
+        });
+      }
+
+      function initDiscretePostScroll() {
+        const feed = document.getElementById("feed");
+        const posts = Array.from(feed.querySelectorAll(".post"));
+        if (!posts.length) return;
+
+        let lock = false;
+        let currentIndex = 0;
+
+        const scrollToIndex = (nextIndex) => {
+          const clamped = Math.max(0, Math.min(posts.length - 1, nextIndex));
+          const target = posts[clamped];
+          if (!target) return;
+          lock = true;
+          currentIndex = clamped;
+          feed.scrollTo({ top: target.offsetTop, behavior: "smooth" });
+          setTimeout(() => {
+            lock = false;
+          }, 360);
+        };
+
+        const updateIndexFromScroll = () => {
+          const raw = feed.scrollTop / Math.max(1, feed.clientHeight);
+          currentIndex = Math.max(0, Math.min(posts.length - 1, Math.round(raw)));
+        };
+
+        feed.addEventListener(
+          "wheel",
+          (event) => {
+            if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+            event.preventDefault();
+            if (lock) return;
+            const dir = event.deltaY > 0 ? 1 : -1;
+            scrollToIndex(currentIndex + dir);
+          },
+          { passive: false }
+        );
+
+        feed.addEventListener(
+          "scroll",
+          () => {
+            if (lock) return;
+            updateIndexFromScroll();
+          },
+          { passive: true }
+        );
+      }
+
+      function getActivePostIndex() {
+        const feed = document.getElementById("feed");
+        const raw = feed.scrollTop / Math.max(1, feed.clientHeight);
+        return Math.max(0, Math.min(DATA.length - 1, Math.round(raw)));
+      }
+
+      function shiftActiveCarousel(direction) {
+        const postIndex = getActivePostIndex();
+        const carousel = document.querySelector(`.carousel[data-carousel="${postIndex}"]`);
+        if (!carousel) return;
+        const width = Math.max(1, carousel.clientWidth);
+        const total = carousel.children.length || 1;
+        const current = Math.round(carousel.scrollLeft / width);
+        const next = Math.max(0, Math.min(total - 1, current + direction));
+        carousel.scrollTo({ left: next * width, behavior: "smooth" });
+      }
+
+      function initDesktopSideButtons() {
+        const prev = document.getElementById("desktopPrev");
+        const next = document.getElementById("desktopNext");
+        if (!prev || !next) return;
+        prev.addEventListener("click", () => {
+          shiftActiveCarousel(-1);
+        });
+        next.addEventListener("click", () => {
+          shiftActiveCarousel(1);
+        });
+      }
+
+      function render() {
+        const feed = document.getElementById("feed");
+        feed.innerHTML = DATA.map((item, idx) => postMarkup(item, idx)).join("");
+        initCarouselSync();
+        initDiscretePostScroll();
+        initDesktopSideButtons();
+      }
+
+      render();
+    </script>
+  </body>
+</html>

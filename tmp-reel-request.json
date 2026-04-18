@@ -1,0 +1,12 @@
+{
+  "payloadVersion": 1,
+  "publication": "dh",
+  "format": "reel",
+  "scenes": [
+    {
+      "type": "cover",
+      "headline": "Test headline",
+      "body": "Test body"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS Tools Login</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <a class="app-home-button" href="/" data-preserve-bridge>Home</a>
+
+      <main class="layout">
+        <section class="panel story-panel">
+          <p class="section-kicker">Hosted Auth</p>
+          <h1 style="margin: 0; font-family: 'Iowan Old Style', 'Palatino Linotype', serif;">
+            Sign in to CMS Tools
+          </h1>
+          <p class="story-dek">
+            This hosted login replaces the extension popup login for the new web-app flow.
+            After sign-in, you will be redirected into the hosted editor.
+          </p>
+          <form id="loginForm" class="hosted-auth-form">
+            <label class="hosted-auth-field" for="loginEmail">
+              <span>Email</span>
+              <input id="loginEmail" type="email" autocomplete="username" required />
+            </label>
+            <label class="hosted-auth-field" for="loginPassword">
+              <span>Password</span>
+              <input id="loginPassword" type="password" autocomplete="current-password" required />
+            </label>
+            <div class="hero-card-actions">
+              <button id="loginButton" class="ghost-button" type="submit">Log in</button>
+              <a class="ghost-button" href="/">Home</a>
+            </div>
+          </form>
+          <div id="sessionActions" class="hero-card-actions" hidden>
+            <button id="continueButton" class="ghost-button" type="button">Continue to editor</button>
+            <button id="logoutButton" class="ghost-button" type="button">Log out</button>
+          </div>
+          <div id="loginStatus" class="status-line"></div>
+          <div id="loginMeta" class="status-line status-line-detail"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../chrome-shim.js"></script>
+    <script src="../bridge-links.js"></script>
+    <script src="../supabase-config.js"></script>
+    <script src="../web-auth.js"></script>
+    <script src="./login.js"></script>
+  </body>
+</html>

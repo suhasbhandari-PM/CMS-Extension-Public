@@ -1,0 +1,61 @@
+{
+  "summary": "Karnataka is drafting a law to punish crimes committed in the name of 'honour', proposing steep prison terms and fines.",
+  "keyPoints": [
+    {
+      "title": "New bill drafted",
+      "detail": "The state is preparing a law to address honour-based violence."
+    },
+    {
+      "title": "Severe penalties",
+      "detail": "The proposal sets at least 10 years in prison, extendable to life."
+    },
+    {
+      "title": "Monetary fines",
+      "detail": "Fines can reach up to Rs 3 lakh."
+    },
+    {
+      "title": "Backdrop case",
+      "detail": "The bill follows the Hubballi murder of Manya Patil."
+    },
+    {
+      "title": "Symbolic naming",
+      "detail": "The bill carries a name inspired by Basavanna's Vachana."
+    }
+  ],
+  "articleType": "general",
+  "sectionTitles": [
+    "What the Bill Proposes",
+    "Penalties",
+    "Why It Was Drafted",
+    "Social Context"
+  ],
+  "statistics": [
+    {
+      "label": "Minimum imprisonment",
+      "value": "10 years",
+      "type": "metric"
+    },
+    {
+      "label": "Maximum imprisonment",
+      "value": "life imprisonment",
+      "type": "metric"
+    },
+    {
+      "label": "Maximum fine",
+      "value": "Rs 3 lakh",
+      "type": "metric"
+    },
+    {
+      "label": "Bill year",
+      "value": "2026",
+      "type": "date"
+    }
+  ],
+  "article": {
+    "slug": "india/karnataka/karnataka-drafts-bill-to-punish-culprits-of-honour-killings-3863694",
+    "url": "https://www.deccanherald.com/india/karnataka/karnataka-drafts-bill-to-punish-culprits-of-honour-killings-3863694",
+    "headline": "Karnataka drafts Bill to punish culprits of 'honour' killings",
+    "heroImageS3Key": "deccanherald/2026-01-15/b78xu761/deccanherald2025-12-18zbvdfeoqfile83nokdkyg0xff0qbj1d.avif",
+    "heroImageUrl": "https://media.assettype.com/deccanherald/2026-01-15/b78xu761/deccanherald2025-12-18zbvdfeoqfile83nokdkyg0xff0qbj1d.avif"
+  }
+}

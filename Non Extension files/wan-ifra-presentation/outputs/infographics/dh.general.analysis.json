@@ -1,0 +1,48 @@
+{
+  "articleType": "general",
+  "summary": "Digital newsroom priorities now span audience quality, workflow automation, and multi-format publishing.",
+  "keyPoints": [
+    {
+      "title": "Audience quality over raw traffic",
+      "detail": "Audience quality over raw traffic."
+    },
+    {
+      "title": "Retention metrics matter more than reach",
+      "detail": "Retention metrics matter more than reach."
+    },
+    {
+      "title": "AI assists repetitive editorial tasks",
+      "detail": "AI assists repetitive editorial tasks."
+    },
+    {
+      "title": "Cross",
+      "detail": "Cross-format publishing is now core."
+    },
+    {
+      "title": "Distribution risk across platforms is rising",
+      "detail": "Distribution risk across platforms is rising."
+    },
+    {
+      "title": "Analytics loops need faster turnaround",
+      "detail": "Analytics loops need faster turnaround."
+    }
+  ],
+  "sectionTitles": [
+    "Side 1",
+    "Side 2"
+  ],
+  "statistics": [
+    {
+      "label": "Primary focus areas",
+      "value": "3"
+    },
+    {
+      "label": "AI workflow adoption",
+      "value": "42%"
+    },
+    {
+      "label": "Formats per story",
+      "value": "3"
+    }
+  ]
+}

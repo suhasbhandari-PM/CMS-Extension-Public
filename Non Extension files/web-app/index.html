@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS Tools Web App</title>
+    <meta
+      name="description"
+      content="CMS Tools Homepage for editor, login, and Varta Setu Checker modules."
+    />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CMS Tools Web App</p>
+          <h1>CMS Tools Homepage</h1>
+          <p class="hero-text">
+            Use this as the module launcher. The extension keeps CMS button controls and auth
+            gating. The web app hosts editor workflows.
+          </p>
+        </div>
+        <div class="hero-stack">
+          <div class="hero-card hero-card-accent">
+            <p class="hero-card-label">Quick Access</p>
+            <p class="hero-card-value hero-card-value-compact">Required modules</p>
+            <p class="hero-card-meta">
+              Links preserve bridge context when opened from the extension.
+            </p>
+            <div class="hero-card-actions">
+              <a class="ghost-button" href="/editor/" data-preserve-bridge>Open editor</a>
+              <a class="ghost-button" href="/login/?next=/editor/" data-preserve-bridge>Open login</a>
+              <a class="ghost-button" href="/varta-setu-checker/" data-preserve-bridge
+                >Open Varta Setu Checker</a
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="module-grid">
+          <article class="panel module-card">
+            <p class="section-kicker">Module</p>
+            <h2>Insta Editor</h2>
+            <p class="workspace-copy">
+              Carousel creation, export, and Instagram posting.
+            </p>
+            <div class="hero-card-actions">
+              <a class="ghost-button" href="/editor/" data-preserve-bridge>Open editor</a>
+            </div>
+          </article>
+
+          <article class="panel module-card">
+            <p class="section-kicker">Module</p>
+            <h2>Auth And Session</h2>
+            <p class="workspace-copy">
+              Sign in, continue to editor, or log out.
+            </p>
+            <div class="hero-card-actions">
+              <a class="ghost-button" href="/login/?next=/editor/" data-preserve-bridge
+                >Open login</a
+              >
+            </div>
+          </article>
+
+          <article class="panel module-card">
+            <p class="section-kicker">Module</p>
+            <h2>Varta Setu Checker</h2>
+            <p class="workspace-copy">
+              Fetch and validate syndicated-print stories with PV/DH toggle and CMS links.
+            </p>
+            <div class="hero-card-actions">
+              <a class="ghost-button" href="/varta-setu-checker/" data-preserve-bridge
+                >Open checker</a
+              >
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./bridge-links.js"></script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "summary": "A wave of December 2025 IndiGo cancellations triggered passenger disruption, regulatory scrutiny, and a pause of stricter duty-time rules.",
+  "keyPoints": [
+    {
+      "title": "December 2025 disruptions",
+      "detail": "IndiGo cancelled nearly 5,000 flights, affecting about eight lakh passengers."
+    },
+    {
+      "title": "Operational constraints cited",
+      "detail": "Aircraft-on-ground issues, weather congestion, and pilot shortages were blamed."
+    },
+    {
+      "title": "Captain shortfall revealed",
+      "detail": "The airline needed 2,422 captains but had only 2,357 available."
+    },
+    {
+      "title": "Passenger impacts mount",
+      "detail": "Cancellations caused rebooking costs and travel disruptions."
+    },
+    {
+      "title": "Regulatory response",
+      "detail": "DGCA placed its flight duty time limitation orders in abeyance."
+    }
+  ],
+  "articleType": "timeline",
+  "sectionTitles": [
+    "Disruption Begins",
+    "Operational Constraints",
+    "Passenger Impact",
+    "Regulatory Response"
+  ],
+  "statistics": [
+    {
+      "label": "Flights cancelled",
+      "value": "nearly 5,000",
+      "type": "number"
+    },
+    {
+      "label": "Passengers affected",
+      "value": "around eight lakh",
+      "type": "metric"
+    },
+    {
+      "label": "Captains required",
+      "value": "2,422",
+      "type": "number"
+    },
+    {
+      "label": "Captains available",
+      "value": "2,357",
+      "type": "number"
+    }
+  ],
+  "article": {
+    "slug": "opinion/grounded-flights-grounded-rights-indigo-and-a-dual-regulatory-scrutiny-3863625",
+    "url": "https://www.deccanherald.com/opinion/grounded-flights-grounded-rights-indigo-and-a-dual-regulatory-scrutiny-3863625",
+    "headline": "Grounded flights, grounded rights: IndiGo and a dual regulatory scrutiny",
+    "heroImageS3Key": "deccanherald/2026-01-15/tmh5lhei/deccanherald2024-12-2758qtworoindigo20282291590678206.avif",
+    "heroImageUrl": "https://media.assettype.com/deccanherald/2026-01-15/tmh5lhei/deccanherald2024-12-2758qtworoindigo20282291590678206.avif"
+  }
+}

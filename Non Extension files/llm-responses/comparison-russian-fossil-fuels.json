@@ -1,0 +1,68 @@
+{
+  "summary": "India slipped to third place in Russian fossil-fuel imports in December as its buying fell and Turkiye moved ahead, while China stayed on top.",
+  "keyPoints": [
+    {
+      "title": "India's December imports fell sharply",
+      "detail": "India bought EUR 2.3 billion, down from EUR 3.3 billion in November."
+    },
+    {
+      "title": "Turkiye's December imports rose",
+      "detail": "Turkiye imported EUR 2.6 billion, overtaking India in the rankings."
+    },
+    {
+      "title": "India dropped to third place",
+      "detail": "The country fell behind Turkiye in the monthly import rankings."
+    },
+    {
+      "title": "Turkiye climbed to second place",
+      "detail": "Turkiye moved up to No. 2 among Russian fossil fuel importers."
+    },
+    {
+      "title": "Indian refiners cut crude purchases",
+      "detail": "Reliance and state refiners significantly reduced their Russian crude intake."
+    },
+    {
+      "title": "Turkish buyers maintained steady intake",
+      "detail": "Turkiye kept higher and more consistent purchasing levels throughout December."
+    }
+  ],
+  "articleType": "comparison",
+  "sectionTitles": [
+    "India",
+    "Turkiye"
+  ],
+  "statistics": [
+    {
+      "label": "India December imports",
+      "value": "EUR 2.3 billion",
+      "type": "metric"
+    },
+    {
+      "label": "India November imports",
+      "value": "EUR 3.3 billion",
+      "type": "metric"
+    },
+    {
+      "label": "Turkey December imports",
+      "value": "EUR 2.6 billion",
+      "type": "metric"
+    },
+    {
+      "label": "China share",
+      "value": "48 per cent",
+      "type": "percentage"
+    },
+    {
+      "label": "China imports",
+      "value": "EUR 6 billion",
+      "type": "metric"
+    }
+  ],
+  "article": {
+    "slug": "india/india-falls-to-no-3-in-russian-fossil-fuel-imports-in-december-as-reliance-slashes-crude-buy-3860597",
+    "url": "https://www.deccanherald.com/india/india-falls-to-no-3-in-russian-fossil-fuel-imports-in-december-as-reliance-slashes-crude-buy-3860597",
+    "headline": "India falls to No. 3 in Russian fossil fuel imports in December as Reliance slashes crude buy",
+    "heroImageS3Key": "deccanherald/2026-01-13/7iqeclea/iStock-1277359712.jpg",
+    "heroImageUrl": "https://media.assettype.com/deccanherald/2026-01-13/7iqeclea/iStock-1277359712.jpg"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "summary": "Greenland's history runs from early Inuit settlement and Norse arrival to Danish colonization and modern self-rule amid renewed US interest.",
+  "keyPoints": [
+    {
+      "title": "c. 2500 BC",
+      "detail": "Inuit peoples settled Greenland intermittently from Asia and North America."
+    },
+    {
+      "title": "985 AD",
+      "detail": "Vikings led by Erik the Red established settlements in the south."
+    },
+    {
+      "title": "Around 1400",
+      "detail": "Inuit culture became dominant as Norse settlements faded."
+    },
+    {
+      "title": "18th century",
+      "detail": "Denmark colonised Greenland through missionary activity."
+    },
+    {
+      "title": "Modern era",
+      "detail": "Self-rule and independence debates intensify as US interest grows."
+    }
+  ],
+  "articleType": "timeline",
+  "sectionTitles": [
+    "Early Settlement",
+    "Norse and Inuit Era",
+    "Colonial Rule",
+    "Modern Autonomy"
+  ],
+  "statistics": [
+    {
+      "label": "Early settlement",
+      "value": "2,500 BC",
+      "type": "date"
+    },
+    {
+      "label": "Viking arrival",
+      "value": "985 AD",
+      "type": "date"
+    },
+    {
+      "label": "Norse fade",
+      "value": "around 1400",
+      "type": "date"
+    },
+    {
+      "label": "Danish colonisation",
+      "value": "18th century",
+      "type": "date"
+    }
+  ],
+  "article": {
+    "slug": "world/explained-greenlands-history-as-a-danish-territory-and-why-trump-wants-it-2-3863228",
+    "url": "https://www.deccanherald.com/world/explained-greenlands-history-as-a-danish-territory-and-why-trump-wants-it-2-3863228",
+    "headline": "Explained | Greenland's history as a Danish territory and why Trump wants it",
+    "heroImageS3Key": "deccanherald/2026-01-15/vp8tlohr/file844y4ykbzyc150vjm77e.jpg",
+    "heroImageUrl": "https://media.assettype.com/deccanherald/2026-01-15/vp8tlohr/file844y4ykbzyc150vjm77e.jpg"
+  }
+}

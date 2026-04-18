@@ -1,0 +1,26 @@
+{
+  "name": "cms-reel-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Remotion service for CMS Extension reel video jobs",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/lib/jobs.js && node --check src/lib/render.js && node --check src/lib/supabase.js && node --check src/remotion/schema.js && node --check src/remotion/timing.js"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "@supabase/supabase-js": "^2.49.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0",
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

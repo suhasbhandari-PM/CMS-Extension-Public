@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS Tools</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>CMS Tools</h1>
+      <div class="status" id="authStatus">Not logged in</div>
+
+      <div class="field" id="publicationField">
+        <label>Publication</label>
+        <div class="pub-toggle">
+          <label>
+            <input type="radio" name="publicationPopup" id="popupPublicationDH" value="dh" />
+            <span>DH</span>
+          </label>
+          <label>
+            <input type="radio" name="publicationPopup" id="popupPublicationPV" value="prajavani" />
+            <span>PV</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="hint" id="authHint">
+        Use hosted login for authentication. The extension session will sync automatically.
+      </div>
+
+      <div class="actions">
+        <button id="authLogin" type="button">Log in on web app</button>
+        <button id="authLogout" type="button">Log out</button>
+        <button id="openEditor" type="button">Insta Editor</button>
+        <button id="openOptions" type="button">Open Settings</button>
+      </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="shared-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

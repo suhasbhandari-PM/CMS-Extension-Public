@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SEO Extension Settings</title>
+    <link rel="stylesheet" href="vendor/oat/oat.min.css">
+    <style>
+        :root {
+            color-scheme: light;
+            --background: #f4f1ea;
+            --foreground: #1f2933;
+            --card: #ffffff;
+            --card-foreground: #1f2933;
+            --primary: #0f766e;
+            --primary-foreground: #ffffff;
+            --secondary: #e8ecef;
+            --secondary-foreground: #1f2933;
+            --muted: #eef2f4;
+            --muted-foreground: #5b6671;
+            --accent: #dfe8eb;
+            --border: #d6dce1;
+            --input: #c7d0d8;
+            --ring: #0f766e;
+            --danger: #c0392b;
+            --danger-foreground: #ffffff;
+            --success: #0f766e;
+            --success-foreground: #ffffff;
+            --warning: #a65b00;
+            --warning-foreground: #ffffff;
+            --radius-medium: 10px;
+            --radius-large: 18px;
+            --shadow-small: 0 10px 24px rgba(15, 23, 42, 0.06);
+            --shadow-medium: 0 18px 36px rgba(15, 23, 42, 0.12);
+            --font-sans: Arial, sans-serif;
+            --font-mono: Consolas, monospace;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 24%),
+                linear-gradient(180deg, #fbf8f2 0%, #f1ece4 100%);
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+        }
+
+        .page-shell {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(214, 220, 225, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .page-header h1 {
+            color: #1f2933;
+            margin: 0 0 8px;
+            font-size: 34px;
+            letter-spacing: -0.03em;
+        }
+
+        .page-header p {
+            max-width: 560px;
+            color: #52606d;
+            margin: 0;
+        }
+
+        .settings-tabs,
+        .inner-tabs {
+            display: block;
+        }
+
+        .settings-tabs > [role="tabpanel"],
+        .inner-tabs > [role="tabpanel"] {
+            padding-top: 18px;
+        }
+
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid #dde4e8;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .panel-card h2 {
+            margin-top: 0;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .meta-card {
+            background: #f7fafb;
+            border: 1px solid #dce4e8;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .meta-card strong,
+        .meta-card span,
+        .meta-card a {
+            display: block;
+            margin-top: 4px;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #52606d;
+        }
+
+        .prompt-container {
+            background-color: #f8fafb;
+            border: 1px solid #dde4e8;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+
+        .prompt-content {
+            white-space: pre-wrap;
+            font-family: monospace;
+            line-height: 1.5;
+        }
+
+        .refresh-row,
+        .button-row,
+        .template-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-button {
+            min-width: 0;
+        }
+
+        .logs-section {
+            margin-top: 30px;
+        }
+
+        .template-tabs {
+            margin: 8px 0 12px 0;
+        }
+
+        .template-button {
+            font-size: 13px;
+        }
+
+        .template-button.active {
+            background-color: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+        }
+
+        .infographic-preview-inner {
+            min-height: 200px;
+            font-size: 13px;
+        }
+
+        .inf-builder-note {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .status-message {
+            margin-top: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 16px 12px 24px;
+            }
+
+            .page-shell {
+                padding: 16px;
+                border-radius: 18px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-shell">
+            <div class="page-header">
+                <div>
+                    <h1>SEO Extension Settings</h1>
+                    <p>Prompt controls, infographic builder, and extension logs for the Chrome options page.</p>
+                </div>
+            </div>
+
+            <ot-tabs class="settings-tabs">
+                <div role="tablist" aria-label="Settings sections">
+                    <button type="button" role="tab" aria-selected="true">SEO &amp; Logs</button>
+                    <button type="button" role="tab" aria-selected="false">Infographic Builder</button>
+                </div>
+
+                <section id="seoTab" role="tabpanel">
+                    <div class="panel-card">
+                        <h2>Current Prompt</h2>
+                        <div class="meta-grid">
+                            <div class="meta-card">
+                                <div class="meta-label">Extension Version</div>
+                                <span id="extVersion">-</span>
+                            </div>
+                            <div class="meta-card">
+                                <div class="meta-label">Prompt Version</div>
+                                <span id="promptVersion">-</span>
+                            </div>
+                            <div class="meta-card">
+                                <div class="meta-label">Active Model</div>
+                                <span id="activeModel">-</span>
+                            </div>
+                            <div class="meta-card">
+                                <div class="meta-label">Source</div>
+                                <a id="promptSource" href="#" target="_blank" rel="noopener">Loading...</a>
+                            </div>
+                        </div>
+                        <output id="promptMissingAlert" class="status-message" role="alert" data-variant="danger" hidden></output>
+                        <div class="prompt-container">
+                            <pre id="promptContent" class="prompt-content">Loading prompt...</pre>
+                        </div>
+                        <div class="refresh-row">
+                            <button id="refreshButton" class="refresh-button">Refresh Prompt from Google Sheet</button>
+                        </div>
+                        <output id="statusMessage" class="status-message" role="alert" hidden></output>
+                    </div>
+                </section>
+
+                <section id="infographicTab" role="tabpanel" hidden>
+                    <ot-tabs class="inner-tabs">
+                        <div role="tablist" aria-label="Infographic sections">
+                            <button type="button" role="tab" aria-selected="true">Builder</button>
+                            <button type="button" role="tab" aria-selected="false">Prompt</button>
+                        </div>
+
+                        <section id="infBuilderTab" role="tabpanel">
+                            <div class="panel-card">
+                                <h2>Infographic Builder</h2>
+                                <div class="inf-builder-note">Choose a template, then edit text directly in the preview. Use the + / x controls on cards to add or remove items, and click "Copy embed HTML" when you're done.</div>
+                                <div class="template-tabs template-toolbar">
+                                    <button type="button" class="template-button inf-template-button active outline" data-template-type="explainer">Explainer</button>
+                                    <button type="button" class="template-button inf-template-button outline" data-template-type="comparison">Comparison</button>
+                                    <button type="button" class="template-button inf-template-button outline" data-template-type="timeline">Timeline</button>
+                                    <button type="button" class="template-button inf-template-button outline" data-template-type="howto">How-to</button>
+                                    <button type="button" class="template-button inf-template-button outline" data-template-type="brief">Brief</button>
+                                    <button type="button" class="template-button inf-template-button outline" data-template-type="general">General</button>
+                                </div>
+                                <div id="infographicPreviewContainer" class="prompt-container">
+                                    <div id="infographicPreviewInner" class="infographic-preview-inner">
+                                        Loading preview...
+                                    </div>
+                                </div>
+                                <button id="copyInfographicEmbedButton" class="refresh-button">Copy embed HTML</button>
+
+                                <div class="logs-section">
+                                    <h2>Infographic Logs</h2>
+                                    <div class="button-row">
+                                        <button id="viewLogsButton" class="refresh-button" data-variant="secondary">View Logs</button>
+                                        <button id="clearLogsButton" class="refresh-button" data-variant="danger">Clear Logs</button>
+                                    </div>
+                                    <div class="prompt-container">
+                                        <pre id="logContent" class="prompt-content">No logs yet.</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="infPromptTab" role="tabpanel" hidden>
+                            <div class="panel-card">
+                                <h2>Infographic Prompt</h2>
+                                <div class="meta-grid">
+                                    <div class="meta-card">
+                                        <div class="meta-label">Prompt Version</div>
+                                        <span id="infPromptVersion">-</span>
+                                    </div>
+                                    <div class="meta-card">
+                                        <div class="meta-label">Active Model</div>
+                                        <span id="infActiveModel">-</span>
+                                    </div>
+                                    <div class="meta-card">
+                                        <div class="meta-label">Source</div>
+                                        <a id="infPromptSource" href="#" target="_blank" rel="noopener">Loading...</a>
+                                    </div>
+                                    <div class="meta-card">
+                                        <div class="meta-label">Fixed Prefix</div>
+                                        <strong>Auto-added before prompt body</strong>
+                                    </div>
+                                </div>
+                                <div class="prompt-container">
+                                    <pre id="infPromptPrefix" class="prompt-content">Loading prefix...</pre>
+                                </div>
+                                <output id="infPromptMissingAlert" class="status-message" role="alert" data-variant="danger" hidden></output>
+                                <div class="prompt-container">
+                                    <pre id="infPromptContent" class="prompt-content">Loading prompt...</pre>
+                                </div>
+                                <div class="refresh-row">
+                                    <button id="infRefreshButton" class="refresh-button">Refresh Prompt from Google Sheet</button>
+                                </div>
+                                <output id="infStatusMessage" class="status-message" role="alert" hidden></output>
+                            </div>
+                        </section>
+                    </ot-tabs>
+                </section>
+            </ot-tabs>
+        </div>
+    </div>
+
+    <script src="vendor/oat/oat.min.js"></script>
+    <script src="shared-utils.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
